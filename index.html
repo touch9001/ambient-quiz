@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ambient Blockchain Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .quiz-container {
+      background: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 100%;
+    }
+    h1 {
+      text-align: center;
+      color: #2d3436;
+    }
+    .question {
+      font-size: 18px;
+      margin: 15px 0;
+    }
+    .options {
+      list-style: none;
+      padding: 0;
+    }
+    .options li {
+      margin: 8px 0;
+    }
+    button {
+      background: #0984e3;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover {
+      background: #74b9ff;
+    }
+    .result {
+      font-size: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Ambient Blockchain Quiz</h1>
+    <div id="quiz"></div>
+    <button id="submit">Submit Answers</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "1. What kind of blockchain does Ambient aim to be?",
+        options: [
+          "A. A Proof-of-Stake (PoS) Ethereum competitor",
+          "B. A Layer-1 blockchain combining PoW with AI inference",
+          "C. A sidechain for NFTs only"
+        ],
+        correct: 1
+      },
+      {
+        question: "2. Which consensus or mechanism does Ambient introduce to support AI operations?",
+        options: [
+          "A. Proof of Stake + zkSNARKs",
+          "B. Delegated Proof of Stake",
+          "C. Proof of Logits (PoL) — verified inference mechanism"
+        ],
+        correct: 2
+      },
+      {
+        question: "3. How many parameters is the model that Ambient claims to support for inference?",
+        options: [
+          "A. ~100 billion",
+          "B. ~600 billion+",
+          "C. ~1 trillion"
+        ],
+        correct: 1
+      },
+      {
+        question: "4. Which existing blockchain’s virtual machine compatibility does Ambient seek to incorporate?",
+        options: [
+          "A. Ethereum’s EVM",
+          "B. Solana’s SVM (Solana Virtual Machine)",
+          "C. Polkadot’s WASM"
+        ],
+        correct: 1
+      },
+      {
+        question: "5. What is a main goal of Ambient’s design, compared to centralized AI systems?",
+        options: [
+          "A. To monetize every user query heavily",
+          "B. To centralize control under a single organization",
+          "C. To provide transparency, open-source AI, and minimize black-box operations"
+        ],
+        correct: 2
+      }
+    ];
+
+    const quiz = document.getElementById('quiz');
+    const submitBtn = document.getElementById('submit');
+    const result = document.getElementById('result');
+
+    function loadQuiz() {
+      quiz.innerHTML = '';
+      quizData.forEach((q, index) => {
+        const questionDiv = document.createElement('div');
+        questionDiv.classList.add('question-block');
+        questionDiv.innerHTML = `
+          <div class="question">${q.question}</div>
+          <ul class="options">
+            ${q.options.map((option, i) => `
+              <li>
+                <label>
+                  <input type="radio" name="q${index}" value="${i}">
+                  ${option}
+                </label>
+              </li>
+            `).join('')}
+          </ul>
+        `;
+        quiz.appendChild(questionDiv);
+      });
+    }
+
+    submitBtn.addEventListener('click', () => {
+      let score = 0;
+      quizData.forEach((q, index) => {
+        const answer = document.querySelector(`input[name="q${index}"]:checked`);
+        if (answer && parseInt(answer.value) === q.correct) {
+          score++;
+        }
+      });
+      result.innerHTML = `You scored ${score} out of ${quizData.length}! 🎉`;
+    });
+
+    loadQuiz();
+  </script>
+</body>
+</html>
